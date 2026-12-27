@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The whole entry: one line, 1-200 characters, no trailing newline.
@@ -14,5 +14,11 @@ if (length < 1 || length > 200 || /[\r\n]/.test(line)) {
 }
 
 const outputDir = process.env.OUTPUT_DIR ?? "/output";
+const outputFile = join(outputDir, "entry.txt");
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), line, "utf8");
+writeFileSync(outputFile, line, "utf8");
+
+// Read it back: a short or mangled write should fail the run, not reach the judge.
+if (readFileSync(outputFile, "utf8") !== line) {
+  throw new Error(`${outputFile} does not hold the line that was written`);
+}
