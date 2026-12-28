@@ -3,10 +3,10 @@ import { join } from "node:path";
 
 // The whole entry: one line, 1-200 characters, no trailing newline.
 const line =
-  "'Dock of the Bay,' eleven years in my headphones. " +
-  "Otis had no words for the ending, so he whistled it. " +
-  "Dad's losing his words now. " +
-  "I hand him an earbud and he comes in on time.";
+  "'Dock of the Bay,' ten years in my headphones. " +
+  "Otis had no words for the end, so he whistled it. " +
+  "Dad's losing his words. " +
+  "I hand him an earbud, he still comes in on the whistle, and I start it again.";
 
 const length = [...line].length;
 if (length < 1 || length > 200 || /[\r\n]/.test(line)) {
