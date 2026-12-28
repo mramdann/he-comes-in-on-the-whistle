@@ -6,7 +6,7 @@ const line =
   "'Dock of the Bay,' ten years in my headphones. " +
   "Otis had no words for the end, so he whistled it. " +
   "Dad's losing his words. " +
-  "I hand him an earbud, he still comes in on the whistle, and I start it again.";
+  "I hand him an earbud, he still comes in on the whistle, and we play it again.";
 
 const length = [...line].length;
 if (length < 1 || length > 200 || /[\r\n]/.test(line)) {
